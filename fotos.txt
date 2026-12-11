@@ -1703,3 +1703,6 @@ LA670WGA-9DFU/07.jpg https://www.casio.com/content/dam/casio/product-info/locale
 LA670WGA-9DFU/08.jpg https://www.casio.com/content/dam/casio/product-info/locales/br/pt-br/timepiece/product/watch/L/LA/LA6/LA670WGA-9/assets/LA670WGA-9_06.jpg
 LA670WGA-9DFU/09.jpg https://www.casio.com/content/dam/casio/product-info/locales/br/pt-br/timepiece/product/watch/L/LA/LA6/LA670WGA-9/assets/LA670WGA-9_kv.jpg
 LA670WGA-9DFU/10.jpg https://www.casio.com/content/dam/casio/product-info/locales/br/pt-br/timepiece/product/watch/L/LA/LA6/LA670WGA-9/assets/LA670WGA-9_07.jpg
+MBSP1034-G2PX/01.jpg https://www.orientrelogios.com.br/picts/uploads/zoom/MBSP1034-G2PX.jpg#ampliar
+MGSC1021-D1NB/01.jpg https://www.orientrelogios.com.br/picts/uploads/zoom/MGSC1021-D1NB.jpg#ampliar
+MBSS1433-G1SX/01.jpg https://www.orientrelogios.com.br/picts/uploads/zoom/MBSS1433-G1SX.jpg#ampliar
