@@ -1706,3 +1706,4 @@ LA670WGA-9DFU/10.jpg https://www.casio.com/content/dam/casio/product-info/locale
 MBSP1034-G2PX/01.jpg https://www.orientrelogios.com.br/picts/uploads/zoom/MBSP1034-G2PX.jpg#ampliar
 MGSC1021-D1NB/01.jpg https://www.orientrelogios.com.br/picts/uploads/zoom/MGSC1021-D1NB.jpg#ampliar
 MBSS1433-G1SX/01.jpg https://www.orientrelogios.com.br/picts/uploads/zoom/MBSS1433-G1SX.jpg#ampliar
+MO2115BU-1P/01.jpg https://raw.githubusercontent.com/flaviagrupochamber-ctrl/cwbtime-fotos/main/_src/nf1294869/MO2115BU1P_1.jpg
