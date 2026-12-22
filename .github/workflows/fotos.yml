@@ -17,7 +17,7 @@ jobs:
       - name: Baixar, redimensionar e comprimir
         shell: python
         run: |
-          import io, os, requests
+          import io, os, re, requests
           from PIL import Image
           LIM = 340000
           import numpy as np
@@ -47,6 +47,26 @@ jobs:
               w = np.clip((g[borda] - (bg - tol * 3)) / (tol * 3), 0, 1)[:, None]
               out[borda] = out[borda] + (255 - out[borda]) * w * 0.6
               return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+          def estender(im):
+              # completa a foto até ficar quadrada, continuando a cor do próprio fundo (sem faixa branca)
+              def faixa(rows, n):
+                  k = 61; r = rows.mean(0)
+                  p = np.pad(r, ((k // 2, k // 2), (0, 0)), 'edge')
+                  s = np.stack([np.convolve(p[:, c], np.ones(k) / k, 'valid') for c in range(3)], 1)
+                  w = np.linspace(0, 1, n)[:, None, None] ** 0.5
+                  return s[None] * (1 - w) + np.median(r, 0) * w
+              a = np.asarray(im).astype(np.float32)
+              deitar = im.height > im.width
+              if deitar:
+                  a = a.transpose(1, 0, 2)
+              falta = a.shape[1] - a.shape[0]
+              if falta < 2:
+                  return im
+              t = falta // 2
+              a = np.concatenate([faixa(a[2:8], t)[::-1], a, faixa(a[-8:-2], falta - t)])
+              if deitar:
+                  a = a.transpose(1, 0, 2)
+              return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
           H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
           import json, glob
           erros = []
@@ -77,6 +97,14 @@ jobs:
                   if '#recortar' in url:
                       l = min(im.width, im.height)
                       im = im.crop(((im.width - l) // 2, (im.height - l) // 2, (im.width - l) // 2 + l, (im.height - l) // 2 + l))
+                  if '#estender' in url:
+                      im = estender(im)
+                  zm = re.search(r'#zoom(\d+)', url)
+                  if zm:
+                      # #zoom148 = produto 1,48 vez maior, mantendo o centro da foto
+                      k = int(zm.group(1)) / 100
+                      lw, lh = im.width / k, im.height / k
+                      im = im.crop((round((im.width - lw) / 2), round((im.height - lh) / 2), round((im.width + lw) / 2), round((im.height + lh) / 2)))
                   esc = min(1600 / im.width, 1600 / im.height)
                   im = im.resize((round(im.width * esc), round(im.height * esc)), Image.LANCZOS)
                   tela = Image.new('RGB', (1600, 1600), (255, 255, 255))
