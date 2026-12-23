@@ -1965,3 +1965,6 @@ EU2035ZED-4D/03.jpg https://timecenter.vteximg.com.br/arquivos/ids/236007/EU2035
 EU2035ZEY-5P/01.jpg https://timecenter.vteximg.com.br/arquivos/ids/235783/EU2035ZEY5P_1.jpg
 EU2035ZEY-5P/02.jpg https://timecenter.vteximg.com.br/arquivos/ids/235939/EU2035ZEY5P_2.jpg
 EU2035ZEY-5P/03.jpg https://timecenter.vteximg.com.br/arquivos/ids/235940/EU2035ZEY5P_3.jpg
+EU2035ZAM-5A/01.jpg https://raw.githubusercontent.com/flaviagrupochamber-ctrl/cwbtime-fotos/main/originais/ZAM5A.jpg#estender#zoom140
+EU2035ZBC-5M/01.jpg https://raw.githubusercontent.com/flaviagrupochamber-ctrl/cwbtime-fotos/main/originais/ZBC5M.jpg
+EU2035ZED-4P/01.jpg https://raw.githubusercontent.com/flaviagrupochamber-ctrl/cwbtime-fotos/main/originais/ZED4P.jpg#estender#zoom125
